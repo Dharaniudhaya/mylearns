@@ -123,6 +123,14 @@ Set `DJANGO_DEBUG=False`, a strong `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, 
 
 ---
 
+## Author
+
+**Dharani Udhaya**
+- GitHub: [@Dharaniudhaya](https://github.com/Dharaniudhaya)
+- LinkedIn: [linkedin.com/in/dharani-udhaya](https://www.linkedin.com/in/dharani-udhaya/)
+
+---
+
 ## License
 
 MIT License — feel free to learn from and build upon this project.
