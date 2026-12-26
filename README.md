@@ -2,6 +2,8 @@
 
 > **"Learn Languages. Explore Worlds. Unlock Your Potential."**
 
+![MyLearns — Learn Languages. Explore Worlds.](static/img/mylearns_banner.jpg)
+
 MyLearns is a full-stack **Python Django** language-learning web application combining a dark wine-red (`#4B001F`), burgundy (`#270010`), obsidian (`#090909`), and ivory aesthetic with an interactive **3D rigged AI language tutor** (`Three.js` + `Xbot.glb` + `AnimationMixer`), a **lip-synced talking host (`Leo`)**, **12 global languages**, **10 interactive learning modules**, and full gamification (XP, levels, daily streaks, badges, missions, and leaderboards).
 
 ---
