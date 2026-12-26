@@ -1,0 +1,22 @@
+{% extends "learning/modules/_module_shell.html" %}
+{% block module_body %}
+{% for item in items %}
+<article class="glass-card lesson-card">
+  <span class="tag tag-wine">Writing Studio</span>
+  <h2 style="margin:12px 0 8px;">{{ item.title }}</h2>
+  <p class="text-soft" style="margin-bottom:16px;">{{ item.prompt }}</p>
+  <textarea class="form-control" rows="4" placeholder="Type your response here..."></textarea>
+  <div id="sample-{{ item.id }}" hidden style="margin-top:14px; padding:16px 18px; border-radius:var(--radius-md); background:rgba(75,0,31,0.3); border:1px solid var(--border-wine);">
+    <span class="text-muted" style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.1em;">Model Answer</span>
+    <div style="font-size:1.15rem; margin-top:4px;">{{ item.target_text }}</div>
+  </div>
+  <div class="lesson-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-reveal-target="sample-{{ item.id }}">Reveal Model Answer</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-speak="{{ item.target_text }}" data-lang="{{ lang.speech_code }}">Hear Model 🔊</button>
+    <button type="button" class="btn {% if item.id in completed_ids %}btn-ghost{% else %}btn-primary{% endif %} btn-sm" data-complete-url="{% url 'learning:complete_lesson_api' item.id %}">
+      {% if item.id in completed_ids %}Submitted ✓{% else %}Complete Prompt (+{{ item.xp_reward }} XP){% endif %}
+    </button>
+  </div>
+</article>
+{% endfor %}
+{% endblock %}

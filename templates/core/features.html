@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Features & Roadmap — MyLearns{% endblock %}
+{% block content %}
+<div class="page-shell">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Platform Architecture</span>
+        <h1>Built for Today. Ready for Tomorrow.</h1>
+        <p>Ten interactive learning engines paired with a scalable Django architecture engineered for future AI tutoring, careers, and certification.</p>
+      </div>
+      <a href="{% url 'languages:catalog' %}" class="btn btn-primary">Explore Languages</a>
+    </div>
+
+    <h2 style="margin-bottom:20px;">Core Learning Modules</h2>
+    <div class="catalog-grid" style="margin-bottom:64px;">
+      {% for mod in modules %}
+      <article class="glass-card tilt-card catalog-card">
+        <div class="catalog-card-top">
+          <span class="tag tag-wine">{{ mod.accent_tag }}</span>
+          <span class="tag tag-gold">+{{ mod.xp_reward }} XP</span>
+        </div>
+        <h3>{{ mod.title }}</h3>
+        <p>{{ mod.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+
+    <h2 style="margin-bottom:20px;">Future Expansion Roadmap</h2>
+    <div class="catalog-grid">
+      {% for title, desc, status in roadmap %}
+      <article class="glass-card catalog-card">
+        <span class="tag {% if status == 'In Design' %}tag-gold{% endif %}" style="align-self:flex-start;">{{ status }}</span>
+        <h3>{{ title }}</h3>
+        <p>{{ desc }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

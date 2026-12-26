@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ module.title }} · {{ lang.name }} — MyLearns{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/app.css' %}">{% endblock %}
+{% block content %}
+<div class="page-shell">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">{{ lang.flag_emoji }} {{ lang.name }} · {{ module.accent_tag }}</span>
+        <h1>{{ module.title }}</h1>
+        <p>{{ module.description }}</p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <span class="tag tag-wine" style="padding:10px 16px;">{{ completed_count }} / {{ total_count }} Done</span>
+        <a href="{% url 'learning:dashboard' %}" class="btn btn-ghost">Dashboard</a>
+      </div>
+    </div>
+
+    <div class="module-layout">
+      <aside class="glass-card module-sidebar">
+        <div style="font-family:var(--font-display); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--grey); margin-bottom:10px;">Modules</div>
+        <ul class="module-nav-list">
+          {% for m in all_modules %}
+            <li>
+              <a href="{% url 'learning:module_detail' lang.code m.slug %}" class="{% if m.slug == module.slug %}active{% endif %}">
+                <span>{{ m.title }}</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </aside>
+
+      <section class="lesson-stack">
+        {% block module_body %}{% endblock %}
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/modules.js' %}"></script>{% endblock %}

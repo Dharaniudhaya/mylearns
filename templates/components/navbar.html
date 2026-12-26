@@ -1,0 +1,47 @@
+<header class="site-nav" id="site-nav">
+  <div class="container nav-inner">
+    <a href="{% url 'core:landing' %}" class="brand-logo" aria-label="MyLearns Home">
+      <span class="brand-mark">M</span>
+      <span>MyLearns</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="{% url 'core:landing' %}" class="{% if request.resolver_match.url_name == 'landing' %}active{% endif %}">Home</a></li>
+        <li><a href="{% url 'languages:catalog' %}" class="{% if request.resolver_match.namespace == 'languages' %}active{% endif %}">Languages</a></li>
+        <li><a href="{% url 'learning:tutor_world' %}" class="{% if request.resolver_match.url_name == 'tutor_world' %}active{% endif %}">3D World</a></li>
+        <li><a href="{% url 'core:features' %}" class="{% if request.resolver_match.url_name == 'features' %}active{% endif %}">Features</a></li>
+        <li><a href="{% url 'core:about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+        {% if user.is_authenticated %}
+          <li><a href="{% url 'learning:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a></li>
+          <li><a href="{% url 'gamification:leaderboard' %}" class="{% if request.resolver_match.url_name == 'leaderboard' %}active{% endif %}">Leaderboard</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="{% url 'core:search' %}" class="btn btn-ghost btn-sm nav-desktop-only" aria-label="Search MyLearns">Search</a>
+      {% if user.is_authenticated %}
+        {% if nav_profile %}
+          <a href="{% url 'gamification:achievements' %}" class="nav-stat-chip nav-desktop-only" title="XP & Streak">
+            <span id="nav-xp-val">{{ nav_profile.xp_total }} XP</span>
+            <span>·</span>
+            <span id="nav-streak-val">{{ nav_profile.streak_count }}d</span>
+          </a>
+        {% endif %}
+        <a href="{% url 'accounts:profile' %}" class="btn btn-ghost btn-sm nav-desktop-only">Profile</a>
+        <a href="{% url 'accounts:logout' %}" class="btn btn-primary btn-sm nav-desktop-only">Log Out</a>
+      {% else %}
+        <a href="{% url 'accounts:login' %}" class="btn btn-ghost btn-sm nav-desktop-only">Login</a>
+        <a href="{% url 'accounts:signup' %}" class="btn btn-white btn-sm">Sign Up</a>
+      {% endif %}
+      <button type="button" class="nav-toggle" aria-label="Toggle Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

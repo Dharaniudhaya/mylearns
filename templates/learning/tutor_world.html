@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}3D Tutor World — MyLearns{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="stylesheet" href="{% static 'css/tutor_world.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="world-page" id="tutor-world-app" data-lang-code="{{ active_lang.code }}" data-speech-code="{{ active_lang.speech_code }}">
+  <div class="container">
+    <div class="world-topbar">
+      <div>
+        <span class="eyebrow">Interactive 3D AI Language World</span>
+        <h1>Explore &amp; Converse with Your 3D Tutor</h1>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <select id="world-lang-select" class="world-lang-select" aria-label="Select learning language">
+          {% for l in languages %}
+            <option value="{{ l.code }}" data-speech="{{ l.speech_code }}" {% if active_lang and l.id == active_lang.id %}selected{% endif %}>
+              {{ l.flag_emoji }} {{ l.name }} ({{ l.native_name }})
+            </option>
+          {% endfor %}
+        </select>
+        <a href="{% url 'learning:dashboard' %}" class="btn btn-ghost btn-sm">Dashboard</a>
+      </div>
+    </div>
+
+    <div class="world-grid">
+      <!-- ==================== 3D WORLD STAGE ==================== -->
+      <div class="world-viewport">
+        <!-- Preserved Leo Talking Portrait PIP (lip-sync + blinking synced with tutor!) -->
+        <div class="world-leo-pip" id="world-leo-pip" title="Click Leo to hear him greet you!">
+          <img src="{% static 'img/guide/idle.jpg' %}" data-pip-frame="idle" class="active" alt="Leo idle">
+          <img src="{% static 'img/guide/talk_open.jpg' %}" data-pip-frame="open" alt="Leo speaking">
+          <img src="{% static 'img/guide/talk_oh.jpg' %}" data-pip-frame="oh" alt="Leo pronouncing">
+          <img src="{% static 'img/guide/blink.jpg' %}" data-pip-frame="blink" alt="Leo blinking">
+          <div class="world-pip-label">Leo · Face Sync</div>
+        </div>
+
+        <div class="world-status-chip" id="world-status-chip">Loading 3D Tutor...</div>
+
+        <canvas id="world-3d-canvas" aria-label="Interactive 3D MyLearns learning world"></canvas>
+
+        <div class="world-hud-bottom">
+          <!-- 6 Spatial Learning Zones -->
+          <div class="world-zone-bar" role="group" aria-label="3D Learning Zones">
+            <span class="world-bar-label">Zones</span>
+            {% for z in zones %}
+              <button type="button" class="stage-btn {% if forloop.first %}active{% endif %}" data-world-zone="{{ z.id }}">{{ z.label }}</button>
+            {% endfor %}
+            <button type="button" class="stage-btn" id="world-sprint-toggle" style="margin-left:auto;">🚶 Walk Mode</button>
+          </div>
+
+          <!-- Direct Skeletal Animation Controls -->
+          <div class="world-anim-bar" role="group" aria-label="Character Animations">
+            <span class="world-bar-label">Pose</span>
+            <button type="button" class="stage-btn" data-world-anim="idle">Idle</button>
+            <button type="button" class="stage-btn" data-world-anim="walk">Walk</button>
+            <button type="button" class="stage-btn" data-world-anim="run">Run</button>
+            <button type="button" class="stage-btn active" data-world-anim="wave">Wave</button>
+            <button type="button" class="stage-btn" data-world-anim="talk">Talk</button>
+            <button type="button" class="stage-btn" data-world-anim="listen">Listen</button>
+            <button type="button" class="stage-btn" data-world-anim="think">Think</button>
+            <button type="button" class="stage-btn" data-world-anim="ask">Ask</button>
+            <button type="button" class="stage-btn" data-world-anim="celebrate">Celebrate</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== ASK YOUR TUTOR & CONVERSATION ==================== -->
+      <aside class="glass-card tutor-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="margin:0;">Ask Your Tutor</h3>
+          <span class="tag tag-wine">{{ active_lang.flag_emoji }} {{ active_lang.name }}</span>
+        </div>
+
+        <div class="tutor-chat-log" id="tutor-chat-log" aria-live="polite"></div>
+
+        <div id="tutor-exercise-box" class="tutor-exercise-card" hidden></div>
+
+        <div class="chat-quick-replies" id="tutor-quick-replies"></div>
+
+        <div class="transcript-bar" id="tutor-transcript-bar"></div>
+
+        <form id="tutor-chat-form" class="tutor-input-bar">
+          <button type="button" class="mic-btn" id="tutor-mic-btn" title="Speak with Microphone" aria-label="Speak with microphone">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+          </button>
+          <input id="tutor-msg-input" type="text" placeholder="Ask grammar, word meaning, or reply..." autocomplete="off">
+          <button type="submit" class="btn btn-primary btn-sm">Send</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'vendor/three.min.js' %}"></script>
+  <script src="{% static 'vendor/GLTFLoader.js' %}"></script>
+  <script src="{% static 'js/three/character3d.js' %}"></script>
+  <script src="{% static 'js/three/tutor_world.js' %}"></script>
+  <script src="{% static 'js/tutor_world_ui.js' %}"></script>
+{% endblock %}

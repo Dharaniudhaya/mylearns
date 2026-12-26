@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Global Leaderboard — MyLearns{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/app.css' %}">{% endblock %}
+{% block content %}
+<div class="page-shell">
+  <div class="container" style="max-width:920px;">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Global Rankings</span>
+        <h1>Leaderboard</h1>
+        <p>Celebrate top learners earning XP and protecting their daily streaks around the world.</p>
+      </div>
+      {% if user.is_authenticated %}
+        <a href="{% url 'gamification:achievements' %}" class="btn btn-primary">My Badges & Missions</a>
+      {% endif %}
+    </div>
+
+    <div class="glass-card" style="overflow-x:auto;">
+      <table class="leader-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Learner</th>
+            <th>Language</th>
+            <th>Level</th>
+            <th>Streak</th>
+            <th>Total XP</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for prof in leaders %}
+          <tr class="leader-row {% if user.is_authenticated and prof.user_id == user.id %}is-me{% endif %}">
+            <td><strong>#{{ forloop.counter }}</strong></td>
+            <td>
+              <strong>{{ prof.display_name }}</strong>
+              {% if user.is_authenticated and prof.user_id == user.id %}<span class="tag tag-wine" style="margin-left:6px;">You</span>{% endif %}
+            </td>
+            <td>{% if prof.active_language %}{{ prof.active_language.flag_emoji }} {{ prof.active_language.name }}{% else %}—{% endif %}</td>
+            <td>Lv. {{ prof.level }} · {{ prof.level_title }}</td>
+            <td>{{ prof.streak_count }} days</td>
+            <td><span class="tag tag-gold">{{ prof.xp_total }} XP</span></td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" style="text-align:center; padding:32px; color:var(--grey);">
+              No learners on the board yet — <a href="{% url 'accounts:signup' %}" style="color:var(--white); text-decoration:underline;">create an account</a> and earn XP to claim #1!
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

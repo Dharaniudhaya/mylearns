@@ -1,0 +1,23 @@
+{% extends "learning/modules/_module_shell.html" %}
+{% block module_body %}
+{% for item in items %}
+<article class="glass-card lesson-card" data-quiz-group data-answer="{{ item.correct_answer }}" data-complete-url="{% url 'learning:complete_lesson_api' item.id %}">
+  <span class="tag tag-wine">Listening Comprehension</span>
+  <h2 style="margin-top:12px;">{{ item.prompt }}</h2>
+  <p class="text-muted" style="margin:6px 0 16px;">Play the audio carefully before selecting your answer.</p>
+  <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+    <button type="button" class="btn btn-white btn-sm" data-speak="{{ item.target_text }}" data-lang="{{ lang.speech_code }}">Play Audio 🔊</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-speak="{{ item.target_text }}" data-lang="{{ lang.speech_code }}" data-rate="0.68">Slow Audio</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-reveal-target="transcript-{{ item.id }}">Show Transcript</button>
+  </div>
+  <div id="transcript-{{ item.id }}" hidden style="padding:12px 16px; margin-bottom:12px; border-radius:var(--radius-md); background:rgba(75,0,31,0.28);">{{ item.target_text }}</div>
+
+  <div class="quiz-options">
+    {% for opt in item.options_json %}
+      <button type="button" class="quiz-option" data-value="{{ opt }}">{{ opt }}</button>
+    {% endfor %}
+  </div>
+  <p class="quiz-feedback text-gold" style="margin-top:14px; font-size:0.9rem;"></p>
+</article>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "learning/modules/_module_shell.html" %}
+{% block module_body %}
+<div class="catalog-grid" style="grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));">
+  {% for item in items %}
+  <article class="glass-card lesson-card" style="text-align:center;">
+    <span class="tag tag-wine">{{ item.title }}</span>
+    <div style="font-family:var(--font-display); font-size:3.4rem; font-weight:700; margin:16px 0 6px;">{{ item.target_text }}</div>
+    <div class="lesson-phonetic">/{{ item.phonetic }}/</div>
+    <p class="text-soft" style="font-size:0.9rem; margin-bottom:8px;">{{ item.translation }}</p>
+    <p class="text-muted" style="font-size:0.84rem;">{{ item.explanation }}</p>
+    <div class="lesson-actions" style="justify-content:center;">
+      <button type="button" class="btn btn-ghost btn-sm" data-speak="{{ item.target_text }}" data-lang="{{ lang.speech_code }}" data-rate="0.72">Slow Sound</button>
+      <button type="button" class="btn {% if item.id in completed_ids %}btn-ghost{% else %}btn-primary{% endif %} btn-sm" data-complete-url="{% url 'learning:complete_lesson_api' item.id %}">
+        {% if item.id in completed_ids %}Done ✓{% else %}Complete{% endif %}
+      </button>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

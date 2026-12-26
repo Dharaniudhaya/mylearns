@@ -1,0 +1,25 @@
+{% extends "learning/modules/_module_shell.html" %}
+{% block module_body %}
+{% for item in items %}
+<article class="glass-card lesson-card">
+  <span class="tag tag-wine">Speaking Studio</span>
+  <p class="text-muted" style="margin-top:10px;">{{ item.prompt }}</p>
+  <div class="lesson-target">{{ item.target_text }}</div>
+  <div class="lesson-phonetic">{{ item.phonetic }}</div>
+  <div class="lesson-translation">{{ item.translation }}</div>
+
+  <div id="mic-out-{{ item.id }}" style="margin-top:14px; padding:14px 16px; border-radius:var(--radius-md); background:rgba(255,255,255,0.04); font-size:0.9rem; color:var(--grey-light);">
+    Ready when you are — listen first, then press Speak Aloud.
+  </div>
+
+  <div class="lesson-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-speak="{{ item.target_text }}" data-lang="{{ lang.speech_code }}">Listen Native 🔊</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-speak="{{ item.target_text }}" data-lang="{{ lang.speech_code }}" data-rate="0.7">Slow 0.7x</button>
+    <button type="button" class="btn btn-white btn-sm" data-mic-target="{{ item.target_text }}" data-lang="{{ lang.speech_code }}" data-output-id="mic-out-{{ item.id }}">Speak Aloud 🎙</button>
+    <button type="button" class="btn {% if item.id in completed_ids %}btn-ghost{% else %}btn-primary{% endif %} btn-sm" data-complete-url="{% url 'learning:complete_lesson_api' item.id %}">
+      {% if item.id in completed_ids %}Completed ✓{% else %}Complete (+{{ item.xp_reward }} XP){% endif %}
+    </button>
+  </div>
+</article>
+{% endfor %}
+{% endblock %}

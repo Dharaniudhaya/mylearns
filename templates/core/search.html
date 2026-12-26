@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Search — MyLearns{% endblock %}
+{% block content %}
+<div class="page-shell">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Global Search</span>
+        <h1>Search languages, modules & lessons.</h1>
+      </div>
+    </div>
+
+    <form method="get" action="{% url 'core:search' %}" class="search-bar">
+      <input type="text" name="q" value="{{ q }}" placeholder="Search Japanese, Tamil, grammar, thank you...">
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    {% if q %}
+      <h2 style="margin-bottom:16px;">Languages ({{ languages|length }})</h2>
+      <div class="catalog-grid" style="margin-bottom:36px;">
+        {% for lang in languages %}
+          <a href="{% url 'languages:catalog' %}?q={{ lang.name|urlencode }}" class="glass-card catalog-card">
+            <h3>{{ lang.flag_emoji }} {{ lang.name }}</h3>
+            <p>{{ lang.description }}</p>
+          </a>
+        {% empty %}
+          <p class="text-muted">No matching languages.</p>
+        {% endfor %}
+      </div>
+
+      <h2 style="margin-bottom:16px;">Modules ({{ modules|length }})</h2>
+      <div class="catalog-grid" style="margin-bottom:36px;">
+        {% for mod in modules %}
+          <div class="glass-card catalog-card">
+            <h3>{{ mod.title }}</h3>
+            <p>{{ mod.subtitle }}</p>
+          </div>
+        {% empty %}
+          <p class="text-muted">No matching modules.</p>
+        {% endfor %}
+      </div>
+
+      <h2 style="margin-bottom:16px;">Lesson Content ({{ lessons|length }})</h2>
+      <div class="lesson-stack">
+        {% for item in lessons %}
+          <div class="glass-card" style="padding:20px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <span class="tag tag-wine">{{ item.language.flag_emoji }} {{ item.language.name }} · {{ item.module_slug }}</span>
+              <h3 style="margin-top:8px;">{{ item.target_text }}</h3>
+              <p class="text-muted">{{ item.translation }}</p>
+            </div>
+            {% if user.is_authenticated %}
+              <a href="{% url 'learning:module_detail' item.language.code item.module_slug %}" class="btn btn-ghost btn-sm">Open Module</a>
+            {% endif %}
+          </div>
+        {% empty %}
+          <p class="text-muted">No matching lessons.</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

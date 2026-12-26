@@ -1,0 +1,57 @@
+/* ==========================================================================
+   MyLearns Design Tokens — Dark Wine Red, Deep Burgundy & Obsidian Luxury
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --wine: #4b001f;
+  --wine-bright: #750c36;
+  --wine-soft: rgba(75, 0, 31, 0.45);
+  --wine-glow: rgba(117, 12, 54, 0.35);
+  --burgundy: #270010;
+  --burgundy-deep: #1a000b;
+  --obsidian: #090909;
+  --surface-1: #11080c;
+  --surface-2: #170a10;
+  --surface-glass: rgba(24, 9, 15, 0.68);
+  --surface-glass-strong: rgba(18, 6, 11, 0.86);
+
+  /* Typography Colors */
+  --white: #ffffff;
+  --ivory: #f4eef0;
+  --grey-light: #c8bac0;
+  --grey: #9c8c93;
+  --grey-dim: #6f6067;
+
+  /* Borders & Specular Highlights */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-wine: rgba(145, 38, 80, 0.32);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+  /* Subtle Semantic Accents (muted to fit the luxury palette) */
+  --success: #d8c7cc;
+  --success-bg: rgba(117, 12, 54, 0.38);
+  --gold-soft: #e2c9a6;
+  --danger: #d45b72;
+
+  /* Typography */
+  --font-display: "Outfit", "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Inter", "Noto Sans", system-ui, -apple-system, sans-serif;
+
+  /* Radius & Elevation */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.58);
+  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.72), 0 0 60px rgba(75, 0, 31, 0.18);
+
+  /* Layout */
+  --container-max: 1240px;
+  --nav-height: 76px;
+  --transition: cubic-bezier(0.22, 1, 0.36, 1);
+}

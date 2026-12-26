@@ -1,0 +1,52 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="{% url 'core:landing' %}" class="brand-logo" style="margin-bottom:14px;">
+          <span class="brand-mark">M</span>
+          <span>MyLearns</span>
+        </a>
+        <p class="text-muted" style="font-size:0.92rem; max-width:320px;">
+          Learn Languages. Explore Worlds. Unlock Your Potential. A premium 3D gamified platform built for curious minds everywhere.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="{% url 'core:landing' %}">Home</a></li>
+          <li><a href="{% url 'languages:catalog' %}">Languages</a></li>
+          <li><a href="{% url 'core:features' %}">Features</a></li>
+          <li><a href="{% url 'core:about' %}">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Learning</h4>
+        <ul>
+          <li><a href="{% url 'learning:dashboard' %}">Dashboard</a></li>
+          <li><a href="{% url 'gamification:achievements' %}">Achievements</a></li>
+          <li><a href="{% url 'gamification:leaderboard' %}">Leaderboard</a></li>
+          <li><a href="{% url 'learning:bookmarks' %}">Bookmarks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          {% if user.is_authenticated %}
+            <li><a href="{% url 'accounts:profile' %}">My Profile</a></li>
+            <li><a href="{% url 'accounts:settings' %}">Settings</a></li>
+            <li><a href="{% url 'learning:history' %}">Learning History</a></li>
+            <li><a href="{% url 'accounts:logout' %}">Log Out</a></li>
+          {% else %}
+            <li><a href="{% url 'accounts:login' %}">Login</a></li>
+            <li><a href="{% url 'accounts:signup' %}">Sign Up</a></li>
+            <li><a href="{% url 'core:search' %}">Global Search</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MyLearns. Crafted with Django, Three.js & GSAP.</span>
+      <span>12 Global Languages · 10 Interactive Modules</span>
+    </div>
+  </div>
+</footer>

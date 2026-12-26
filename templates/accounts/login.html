@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Login — MyLearns{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/app.css' %}">{% endblock %}
+{% block content %}
+<div class="page-shell">
+  <div class="container">
+    <div class="glass-card auth-wrapper">
+      <span class="eyebrow">Welcome Back</span>
+      <h1>Sign in to MyLearns</h1>
+      <p class="subtitle">Continue your streak and pick up right where your 3D companion left off.</p>
+
+      {% if error %}
+        <div class="toast" style="position:static; margin-bottom:18px; border-left-color:var(--danger);">{{ error }}</div>
+      {% endif %}
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="id_username">Username or Email</label>
+          <input id="id_username" type="text" name="username" required placeholder="Enter your username or email">
+        </div>
+        <div class="form-group">
+          <label for="id_password">Password</label>
+          <input id="id_password" type="password" name="password" required placeholder="Enter your password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+      </form>
+
+      <p class="text-muted" style="text-align:center; font-size:0.9rem; margin-top:22px;">
+        New to MyLearns? <a href="{% url 'accounts:signup' %}" style="color:var(--white); text-decoration:underline;">Create an account</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

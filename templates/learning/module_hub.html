@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ lang.name }} Modules — MyLearns{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/app.css' %}">{% endblock %}
+{% block content %}
+<div class="page-shell">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">{{ lang.flag_emoji }} {{ lang.native_name }} · {{ lang.difficulty }}</span>
+        <h1>{{ lang.name }} Learning Hub</h1>
+        <p>{{ lang.description }}</p>
+      </div>
+      <a href="{% url 'learning:dashboard' %}" class="btn btn-ghost">Back to Dashboard</a>
+    </div>
+
+    <div class="catalog-grid">
+      {% for card in cards %}
+      <a href="{% url 'learning:module_detail' lang.code card.module.slug %}" class="glass-card tilt-card catalog-card">
+        <div class="catalog-card-top">
+          <span class="tag tag-wine">{{ card.module.accent_tag }}</span>
+          <span class="tag tag-gold">+{{ card.module.xp_reward }} XP</span>
+        </div>
+        <h3>{{ card.module.title }}</h3>
+        <p>{{ card.module.description }}</p>
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:6px;">
+            <span class="text-muted">{{ card.done }} / {{ card.total }} done</span>
+            <span>{{ card.percent }}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" data-progress="{{ card.percent }}"></div></div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

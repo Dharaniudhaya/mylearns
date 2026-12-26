@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Achievements & Missions — MyLearns{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/app.css' %}">{% endblock %}
+{% block content %}
+<div class="page-shell">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Gamification Hub</span>
+        <h1>Badges & Daily Missions</h1>
+        <p>{{ unlocked_count }} of {{ total_badges }} badges unlocked · Level {{ profile.level }} ({{ profile.level_title }})</p>
+      </div>
+      <a href="{% url 'gamification:leaderboard' %}" class="btn btn-ghost">Global Leaderboard</a>
+    </div>
+
+    <div class="glass-card panel-card" style="margin-bottom:36px;">
+      <h3>Today's Missions</h3>
+      {% for rec in missions %}
+      <div class="mission-item">
+        <div class="mission-top">
+          <div>
+            <strong>{{ rec.mission.title }}</strong>
+            <div class="text-muted" style="font-size:0.84rem;">{{ rec.mission.description }}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="tag tag-gold">+{{ rec.mission.xp_reward }} XP</span>
+            {% if rec.completed and not rec.claimed %}
+              <button type="button" class="btn btn-primary btn-sm" data-claim-url="{% url 'gamification:claim_mission_api' rec.id %}">Claim Reward</button>
+            {% elif rec.claimed %}
+              <span class="tag tag-wine">Claimed ✓</span>
+            {% else %}
+              <span class="text-muted" style="font-size:0.84rem;">{{ rec.progress }}/{{ rec.mission.target_count }}</span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" data-progress="{{ rec.percent }}"></div></div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h2 style="margin-bottom:20px;">Collector Badges</h2>
+    <div class="badges-grid">
+      {% for item in badge_cards %}
+      <article class="glass-card badge-card {% if not item.unlocked %}locked{% endif %}">
+        <div class="badge-icon-lg">{% if item.unlocked %}★{% else %}🔒{% endif %}</div>
+        <span class="tag {% if item.unlocked %}tag-gold{% endif %}" style="margin-bottom:8px;">{{ item.badge.category }}</span>
+        <h3 style="font-size:1.12rem; margin-bottom:6px;">{{ item.badge.title }}</h3>
+        <p class="text-muted" style="font-size:0.84rem; margin-bottom:10px;">{{ item.badge.description }}</p>
+        <span class="tag tag-wine">+{{ item.badge.xp_bonus }} XP</span>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/modules.js' %}"></script>{% endblock %}

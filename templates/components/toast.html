@@ -1,0 +1,7 @@
+{% if messages %}
+<div class="toast-stack" aria-live="polite">
+  {% for message in messages %}
+    <div class="toast" data-autodismiss="true">{{ message }}</div>
+  {% endfor %}
+</div>
+{% endif %}

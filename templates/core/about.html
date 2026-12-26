@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}About — MyLearns{% endblock %}
+{% block content %}
+<div class="page-shell">
+  <div class="container" style="max-width:860px;">
+    <span class="eyebrow">About MyLearns</span>
+    <h1 style="font-size:clamp(2.2rem,4vw,3.3rem); margin-bottom:18px;">Where luxury design meets global communication.</h1>
+    <p class="text-soft" style="font-size:1.1rem; margin-bottom:36px;">
+      MyLearns reimagines language learning as an atmospheric, interactive world rather than a cluttered checklist.
+      Built around a refined dark wine-red and obsidian aesthetic, it pairs calm focus with genuine 3D playfulness.
+    </p>
+
+    <div class="glass-card" style="padding:36px; margin-bottom:24px;">
+      <h2 style="margin-bottom:12px;">Our Technical Foundation</h2>
+      <p class="text-muted" style="margin-bottom:16px;">
+        Clean modular Django apps (`core`, `accounts`, `languages`, `learning`, `gamification`) backed by SQLite locally
+        and PostgreSQL-ready via environment configuration. Frontend motion combines Three.js articulated 3D characters,
+        GSAP ScrollTrigger choreography, and native Web Speech API pronunciation feedback.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <span class="tag tag-wine">Python Django</span>
+        <span class="tag tag-wine">SQLite / PostgreSQL Ready</span>
+        <span class="tag">Three.js 3D</span>
+        <span class="tag">GSAP Motion</span>
+        <span class="tag">Web Speech API</span>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <a href="{% url 'accounts:signup' %}" class="btn btn-primary">Start Learning</a>
+      <a href="{% url 'languages:catalog' %}" class="btn btn-ghost">Browse Languages</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

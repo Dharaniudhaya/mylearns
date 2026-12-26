@@ -1,0 +1,23 @@
+{% extends "learning/modules/_module_shell.html" %}
+{% block module_body %}
+{% for item in items %}
+<article class="glass-card lesson-card">
+  <span class="tag tag-wine">Reading Passage</span>
+  <h2 style="margin:12px 0 14px;">{{ item.title }}</h2>
+  <p style="font-size:1.22rem; line-height:1.85; color:var(--white); padding:22px; border-radius:var(--radius-md); background:rgba(255,255,255,0.04); margin-bottom:16px;">
+    {{ item.target_text }}
+  </p>
+  <div id="trans-{{ item.id }}" hidden style="padding:16px 20px; border-radius:var(--radius-md); background:rgba(75,0,31,0.3); border:1px solid var(--border-wine); margin-bottom:14px;">
+    <strong style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--grey-light);">English Translation</strong>
+    <p style="margin-top:6px;">{{ item.translation }}</p>
+  </div>
+  <div class="lesson-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-speak="{{ item.target_text }}" data-lang="{{ lang.speech_code }}">Read Aloud 🔊</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-reveal-target="trans-{{ item.id }}">Toggle Translation</button>
+    <button type="button" class="btn {% if item.id in completed_ids %}btn-ghost{% else %}btn-primary{% endif %} btn-sm" data-complete-url="{% url 'learning:complete_lesson_api' item.id %}">
+      {% if item.id in completed_ids %}Completed ✓{% else %}Finish Reading (+{{ item.xp_reward }} XP){% endif %}
+    </button>
+  </div>
+</article>
+{% endfor %}
+{% endblock %}

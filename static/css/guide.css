@@ -1,0 +1,300 @@
+/* ==========================================================================
+   MyLearns Interactive Talking 3D Guide ("Leo")
+   Seamless burgundy blend, pixel-aligned lip-sync layers, 3D tilt parallax,
+   live conversational prompt pills & audio waveform indicator.
+   ========================================================================== */
+
+.guide-hero-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+}
+
+.guide-portrait-stage {
+  position: relative;
+  width: min(440px, 100%);
+  aspect-ratio: 3 / 4;
+  border-radius: 34px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.72),
+    0 0 90px rgba(107, 8, 48, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  background: radial-gradient(circle at 50% 30%, #4b001f 0%, #270010 58%, #090909 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+}
+
+.guide-portrait-stage.is-speaking {
+  box-shadow:
+    0 34px 86px rgba(0, 0, 0, 0.75),
+    0 0 110px rgba(152, 24, 74, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Soft inner radial vignette blends studio backdrop into the wine-red hero */
+.guide-portrait-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 78% 72% at 50% 44%, transparent 52%, rgba(22, 2, 10, 0.72) 100%),
+    linear-gradient(180deg, transparent 74%, rgba(12, 2, 6, 0.88) 100%);
+  z-index: 4;
+}
+
+.guide-breathing {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: guideBreath 5.2s ease-in-out infinite;
+  transform-origin: 50% 88%;
+}
+
+.guide-portrait-stage.is-speaking .guide-breathing {
+  animation: guideTalkBob 0.52s ease-in-out infinite;
+}
+
+@keyframes guideBreath {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.016) translateY(-4px); }
+}
+
+@keyframes guideTalkBob {
+  0%, 100% { transform: scale(1.014) translateY(0) rotate(0deg); }
+  25% { transform: scale(1.022) translateY(-3px) rotate(0.35deg); }
+  75% { transform: scale(1.018) translateY(-1px) rotate(-0.35deg); }
+}
+
+.guide-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  opacity: 0;
+  transition: opacity 0.08s linear;
+  user-select: none;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.guide-frame.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Status + Soundwave badge floating inside bottom of portrait */
+.guide-live-bar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: rgba(16, 4, 9, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.guide-live-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.guide-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.guide-wave span {
+  display: block;
+  width: 3px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  transition: height 0.18s ease;
+}
+
+.guide-portrait-stage.is-speaking .guide-wave span:nth-child(1) { animation: waveBar 0.55s ease-in-out infinite 0.0s; }
+.guide-portrait-stage.is-speaking .guide-wave span:nth-child(2) { animation: waveBar 0.55s ease-in-out infinite 0.12s; }
+.guide-portrait-stage.is-speaking .guide-wave span:nth-child(3) { animation: waveBar 0.55s ease-in-out infinite 0.24s; }
+.guide-portrait-stage.is-speaking .guide-wave span:nth-child(4) { animation: waveBar 0.55s ease-in-out infinite 0.36s; }
+
+@keyframes waveBar {
+  0%, 100% { height: 5px; opacity: 0.65; }
+  50% { height: 18px; opacity: 1; }
+}
+
+.guide-status-text {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ivory);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Dialogue Card beside the character (inspired by the screenshot pill style) */
+.guide-dialogue-box {
+  margin: 0 0 22px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(75, 0, 31, 0.32) 0%, rgba(16, 6, 10, 0.78) 100%);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-md), var(--specular);
+}
+
+.guide-dialogue-label {
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.guide-dialogue-text {
+  font-size: 1.06rem;
+  line-height: 1.5;
+  color: var(--white);
+  min-height: 3.1em;
+  margin-bottom: 14px;
+}
+
+.guide-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guide-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #16050c;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+}
+
+.guide-pill:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow: 0 10px 22px rgba(117, 12, 54, 0.45);
+}
+
+.guide-pill.secondary {
+  background: rgba(75, 0, 31, 0.48);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.guide-pill.secondary:hover {
+  background: rgba(117, 12, 54, 0.72);
+}
+
+/* Custom say-anything input bar */
+.guide-talk-input-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.guide-talk-input-row input {
+  flex: 1;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(9, 4, 6, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.guide-talk-input-row input:focus {
+  border-color: rgba(196, 48, 102, 0.8);
+}
+
+/* Mode switcher pill above / below stage */
+.stage-mode-switch {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(14, 5, 9, 0.78);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 16px;
+  z-index: 6;
+}
+
+.hero-stage .stage-view {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-stage .stage-view[hidden] {
+  display: none !important;
+}
+
+/* Compact talking guide card on Dashboard */
+.dashboard-guide-wrap {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard-guide-wrap .guide-portrait-stage {
+  width: 175px;
+  height: 215px;
+  aspect-ratio: auto;
+  border-radius: 22px;
+}
+
+.dashboard-guide-wrap .guide-live-bar {
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 6px 10px;
+  border-radius: 12px;
+}
+
+@media (max-width: 960px) {
+  .guide-hero-shell { min-height: 430px; }
+  .guide-portrait-stage { width: min(340px, 92%); }
+}

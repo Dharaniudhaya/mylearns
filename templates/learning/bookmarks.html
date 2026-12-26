@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Bookmarked Words — MyLearns{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/app.css' %}">{% endblock %}
+{% block content %}
+<div class="page-shell">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Personal Wordbank</span>
+        <h1>Bookmarked Words</h1>
+        <p>Your saved vocabulary and favorite expressions across all languages.</p>
+      </div>
+      <a href="{% url 'learning:dashboard' %}" class="btn btn-ghost">Dashboard</a>
+    </div>
+
+    <div class="catalog-grid">
+      {% for bm in bookmarks %}
+      <article class="glass-card catalog-card">
+        <span class="tag tag-wine" style="align-self:flex-start;">{{ bm.language.flag_emoji }} {{ bm.language.name }}</span>
+        <div class="lesson-target" style="font-size:1.6rem;">{{ bm.term }}</div>
+        {% if bm.phonetic %}<div class="lesson-phonetic">{{ bm.phonetic }}</div>{% endif %}
+        <p>{{ bm.translation }}</p>
+        <div class="catalog-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-speak="{{ bm.term }}" data-lang="{{ bm.language.speech_code }}">Listen 🔊</button>
+          <button type="button" class="btn btn-danger btn-sm" data-bookmark-btn data-url="{% url 'learning:toggle_bookmark_api' %}" data-lang="{{ bm.language.code }}" data-term="{{ bm.term }}">Remove</button>
+        </div>
+      </article>
+      {% empty %}
+        <div class="glass-card" style="padding:36px; grid-column:1 / -1; text-align:center;">
+          <h3>No bookmarked words yet</h3>
+          <p class="text-muted" style="margin:10px 0 20px;">Open any Vocabulary module and tap Bookmark to curate your personal review list.</p>
+          <a href="{% url 'learning:dashboard' %}" class="btn btn-primary">Open Dashboard</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/modules.js' %}"></script>{% endblock %}

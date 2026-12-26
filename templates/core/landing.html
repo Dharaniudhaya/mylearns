@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}MyLearns — Your Language Journey Starts Here{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+  <link rel="stylesheet" href="{% static 'css/guide.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- ==================== HERO WITH TALKING 3D CHARACTER ==================== -->
+<section class="hero-section">
+  <div class="hero-canvas-wrap" aria-hidden="true">
+    <div class="hero-glow-orb hero-glow-1"></div>
+    <div class="hero-glow-orb hero-glow-2"></div>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow hero-animate">Meet Leo · Your Talking Language Host</p>
+      <h1 class="hero-title hero-animate">Your Language Journey Starts Here.</h1>
+
+      <!-- Live Talking Character Dialogue Card -->
+      <div class="guide-dialogue-box hero-animate">
+        <div class="guide-dialogue-label" id="guide-caption-label">Leo · MyLearns Host</div>
+        <div class="guide-dialogue-text" id="guide-caption-text">
+          Glad you stopped in! Pick a phrase below and I'll speak it right aloud with you.
+        </div>
+        <div class="guide-pills">
+          <button type="button" class="guide-pill" data-guide-say="Glad you stopped in! Welcome to MyLearns. Which language are we exploring today?" data-guide-lang="en-US" data-guide-label="Leo · English">Say Hello</button>
+          <button type="button" class="guide-pill" data-guide-say="こんにちは！一緒に日本語を楽しく学びましょう。" data-guide-lang="ja-JP" data-guide-label="Leo · Japanese">こんにちは</button>
+          <button type="button" class="guide-pill" data-guide-say="Bonjour ! Bienvenue sur MyLearns. Prêt à parler français ?" data-guide-lang="fr-FR" data-guide-label="Leo · French">Bonjour !</button>
+          <button type="button" class="guide-pill secondary" data-guide-say="வணக்கம்! இன்று ஒரு புதிய மொழியைக் கற்றுக்கொள்ளலாமா?" data-guide-lang="ta-IN" data-guide-label="Leo · Tamil">வணக்கம்</button>
+          <button type="button" class="guide-pill secondary" data-guide-say="¡Hola! Cada idioma es una nueva aventura." data-guide-lang="es-ES" data-guide-label="Leo · Spanish">¡Hola!</button>
+        </div>
+        <form id="guide-talk-form" class="guide-talk-input-row">
+          <input id="guide-talk-input" type="text" placeholder="Type anything for Leo to say aloud..." autocomplete="off">
+          <button type="submit" class="guide-pill">Speak</button>
+        </form>
+      </div>
+
+      <div class="hero-ctas hero-animate" style="margin-bottom:24px;">
+        <a href="{% url 'learning:tutor_world' %}" class="btn btn-white btn-lg">Enter 3D Tutor World</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'learning:dashboard' %}" class="btn btn-primary btn-lg">Dashboard</a>
+        {% else %}
+          <a href="{% url 'accounts:signup' %}" class="btn btn-primary btn-lg">Start Learning</a>
+        {% endif %}
+      </div>
+
+      <div class="hero-metrics hero-animate">
+        <div class="hero-metric">
+          <strong data-counter="{{ total_languages }}">12</strong>
+          <span>Global Languages</span>
+        </div>
+        <div class="hero-metric">
+          <strong data-counter="{{ total_modules }}">10</strong>
+          <span>Interactive Modules</span>
+        </div>
+        <div class="hero-metric">
+          <strong data-counter="100" data-suffix="%">100%</strong>
+          <span>Gamified Flow</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stage hero-animate" style="flex-direction:column; height:auto;">
+      <!-- View 1: Talking Character (Default — original Leo images preserved!) -->
+      <div class="stage-view" id="hero-view-talk">
+        <div class="guide-hero-shell" style="min-height:420px;">
+          <div
+            class="guide-portrait-stage"
+            id="talking-guide-stage"
+            style="width:min(340px,100%);"
+            data-default-line="Glad you stopped in! Welcome to MyLearns. Which language are we exploring today?"
+            data-default-lang="en-US"
+            data-caption-target="guide-caption-text"
+            data-label-target="guide-caption-label"
+            title="Click Leo to hear him speak!"
+          >
+            <div class="guide-breathing">
+              <img src="{% static 'img/guide/idle.jpg' %}" alt="Leo MyLearns talking guide" class="guide-frame active" data-frame="idle">
+              <img src="{% static 'img/guide/talk_open.jpg' %}" alt="Leo speaking" class="guide-frame" data-frame="open">
+              <img src="{% static 'img/guide/talk_oh.jpg' %}" alt="Leo pronouncing" class="guide-frame" data-frame="oh">
+              <img src="{% static 'img/guide/blink.jpg' %}" alt="Leo blinking" class="guide-frame" data-frame="blink">
+            </div>
+
+            <div class="guide-live-bar">
+              <div class="guide-live-left">
+                <div class="guide-wave" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <span class="guide-status-text" data-guide-status>Click Leo or a phrase to talk</span>
+              </div>
+              <span class="tag tag-wine" style="font-size:0.7rem;">Voice Ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View 2: Interactive Rigged 3D Human Tutor (Xbot.glb + AnimationMixer) -->
+      <div class="stage-view" id="hero-view-3d" hidden>
+        <div style="position:relative; width:100%; height:440px;">
+          <canvas id="hero-3d-canvas" aria-label="Interactive rigged 3D MyLearns tutor character"></canvas>
+          <div class="stage-controls" role="group" aria-label="Character animation mode" style="bottom:6px; gap:4px; padding:4px 6px; max-width:98%; flex-wrap:nowrap; overflow-x:auto;">
+            <button type="button" class="stage-btn active" style="padding:5px 10px; font-size:0.74rem;" data-state="idle">Idle</button>
+            <button type="button" class="stage-btn" style="padding:5px 10px; font-size:0.74rem;" data-state="walk">Walk</button>
+            <button type="button" class="stage-btn" style="padding:5px 10px; font-size:0.74rem;" data-state="run">Run</button>
+            <button type="button" class="stage-btn" style="padding:5px 10px; font-size:0.74rem;" data-state="wave">Wave</button>
+            <button type="button" class="stage-btn" style="padding:5px 10px; font-size:0.74rem;" data-state="talk">Talk</button>
+            <button type="button" class="stage-btn" style="padding:5px 10px; font-size:0.74rem;" data-state="listen">Listen</button>
+            <button type="button" class="stage-btn" style="padding:5px 10px; font-size:0.74rem;" data-state="think">Think</button>
+            <button type="button" class="stage-btn" style="padding:5px 10px; font-size:0.74rem;" data-state="celebrate">Cheer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Switcher (positioned cleanly above the fold) -->
+      <div class="stage-mode-switch" role="tablist" aria-label="Character mode" style="margin-top:10px;">
+        <button type="button" class="stage-btn active" data-hero-view-btn="talk">Talking Host</button>
+        <button type="button" class="stage-btn" data-hero-view-btn="3d">3D Rigged Tutor</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PLATFORM PILLARS ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal-up">
+      <span class="eyebrow">Why MyLearns</span>
+      <h2>Designed like a luxury game. Built for real fluency.</h2>
+      <p>Move beyond static flashcards with tactile 3D interaction, native voice synthesis, and structured mastery paths.</p>
+    </div>
+
+    <div class="pillars-grid">
+      <article class="glass-card tilt-card pillar-card reveal-up">
+        <div class="pillar-num">01 / IMMERSION</div>
+        <h3>Living 3D Companions</h3>
+        <p>Articulated Three.js characters walk, sprint, wave, and celebrate right alongside your daily streaks and XP milestones.</p>
+      </article>
+      <article class="glass-card tilt-card pillar-card reveal-up">
+        <div class="pillar-num">02 / STRUCTURE</div>
+        <h3>Ten Dedicated Modules</h3>
+        <p>Vocabulary flashcards, scripts, grammar patterns, speaking studio, listening checks, reading, writing, translation, challenges, and quizzes.</p>
+      </article>
+      <article class="glass-card tilt-card pillar-card reveal-up">
+        <div class="pillar-num">03 / MOMENTUM</div>
+        <h3>Gamified Mastery</h3>
+        <p>Earn XP on every action, protect your daily streak, claim missions, climb the global leaderboard, and unlock collector badges.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 12 LANGUAGES SHOWCASE ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal-up" style="display:flex; justify-content:space-between; align-items:flex-end; max-width:none; flex-wrap:wrap; gap:20px;">
+      <div style="max-width:600px;">
+        <span class="eyebrow">Choose Your World</span>
+        <h2>Twelve global languages ready to explore.</h2>
+        <p>Add multiple languages, track progress independently, and switch seamlessly between scripts and cultures.</p>
+      </div>
+      <a href="{% url 'languages:catalog' %}" class="btn btn-ghost">View All Languages</a>
+    </div>
+
+    <div class="lang-showcase-grid">
+      {% for lang in languages %}
+      <a href="{% url 'languages:catalog' %}?q={{ lang.name|urlencode }}" class="glass-card tilt-card lang-preview-card reveal-up">
+        <div class="lang-preview-top">
+          <span class="lang-flag">{{ lang.flag_emoji }}</span>
+          <span class="lang-glyph">{{ lang.symbol_char }}</span>
+        </div>
+        <h3>{{ lang.name }}</h3>
+        <div class="lang-native">{{ lang.native_name }}</div>
+        <div class="lang-greeting-line">{{ lang.greeting }} · {{ lang.difficulty }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 10 MODULES OVERVIEW ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header center reveal-up">
+      <span class="eyebrow">Complete Curriculum</span>
+      <h2>Every skill. One cohesive workspace.</h2>
+      <p>Each module ships with its own tailored interactive interface and real backend XP tracking.</p>
+    </div>
+
+    <div class="modules-preview-grid">
+      {% for mod in modules %}
+      <div class="glass-card tilt-card mod-mini-card reveal-up">
+        <span class="mod-mini-index">{{ forloop.counter|stringformat:"02d" }} · +{{ mod.xp_reward }} XP</span>
+        <h4>{{ mod.title }}</h4>
+        <p>{{ mod.subtitle }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ==================== REACTIVE CHARACTER & GAMIFICATION ==================== -->
+<section class="section">
+  <div class="container gamify-split">
+    <div class="glass-card gamify-stage-box reveal-up">
+      <canvas id="companion-preview-canvas" aria-label="Secondary 3D companion running and celebrating"></canvas>
+      <div class="stage-controls" role="group" aria-label="Preview mood">
+        <button type="button" class="stage-btn active" data-preview-state="run">Sprint</button>
+        <button type="button" class="stage-btn" data-preview-state="idle">Calm</button>
+        <button type="button" class="stage-btn" data-preview-state="celebrate">Victory</button>
+      </div>
+    </div>
+
+    <div class="reveal-up">
+      <span class="eyebrow">Adaptive Gamification</span>
+      <h2 style="font-size:clamp(2rem,3.4vw,2.9rem); margin-bottom:14px;">Progress you can feel, not just read.</h2>
+      <p class="text-muted" style="margin-bottom:10px;">
+        As your daily XP goal fills and your streak grows, your 3D companion transforms from calm idle breathing
+        into an energetic stride, sprint, and full victory celebration.
+      </p>
+
+      <div class="badge-row">
+        {% for badge in badges %}
+        <div class="glass-card badge-mini">
+          <div class="badge-mini-icon">★</div>
+          <div>
+            <h4>{{ badge.title }}</h4>
+            <p>+{{ badge.xp_bonus }} XP bonus</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FINAL CTA ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="glass-card cta-panel reveal-up">
+      <span class="eyebrow">Begin Today</span>
+      <h2>Your next language is waiting.</h2>
+      <p>Create your free MyLearns account in seconds to save your languages, track daily streaks, unlock badges, and converse with your 3D tutor.</p>
+      <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:14px;">
+        <a href="{% url 'accounts:signup' %}" class="btn btn-white btn-lg">Create Free Account</a>
+        <a href="{% url 'accounts:login' %}" class="btn btn-ghost btn-lg">Sign In</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'vendor/three.min.js' %}"></script>
+  <script src="{% static 'vendor/GLTFLoader.js' %}"></script>
+  <script src="{% static 'js/three/character3d.js' %}"></script>
+  <script src="{% static 'js/three/hero_scene.js' %}"></script>
+  <script src="{% static 'js/three/tutor_world.js' %}"></script>
+  <script src="{% static 'js/landing.js' %}"></script>
+  <script src="{% static 'js/guide.js' %}"></script>
+{% endblock %}

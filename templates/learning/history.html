@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Learning History — MyLearns{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/app.css' %}">{% endblock %}
+{% block content %}
+<div class="page-shell">
+  <div class="container" style="max-width:900px;">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Timeline</span>
+        <h1>Learning History</h1>
+        <p>Every lesson completed, word reviewed, and XP reward earned.</p>
+      </div>
+      <a href="{% url 'learning:dashboard' %}" class="btn btn-ghost">Dashboard</a>
+    </div>
+
+    <div class="glass-card panel-card">
+      {% for h in history %}
+      <div class="history-row" style="align-items:center;">
+        <div>
+          <strong>{{ h.summary }}</strong>
+          <div class="text-muted" style="font-size:0.8rem;">
+            {% if h.language %}{{ h.language.flag_emoji }} {{ h.language.name }} · {% endif %}{{ h.module_slug }} · {{ h.created_at|date:"M d, Y H:i" }}
+          </div>
+        </div>
+        <span class="tag tag-gold">+{{ h.xp_earned }} XP</span>
+      </div>
+      {% empty %}
+        <p class="text-muted">No history yet. Complete a lesson to see your progress appear here!</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

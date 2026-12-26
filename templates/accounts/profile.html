@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}My Profile — MyLearns{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/app.css' %}">{% endblock %}
+{% block content %}
+<div class="page-shell">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Learner Profile</span>
+        <h1>{{ profile.display_name }}</h1>
+        <p>@{{ user.username }} · Level {{ profile.level }} {{ profile.level_title }}</p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a href="{% url 'accounts:settings' %}" class="btn btn-ghost">Settings & Reminders</a>
+        <a href="{% url 'learning:dashboard' %}" class="btn btn-primary">Dashboard</a>
+      </div>
+    </div>
+
+    <div class="profile-grid">
+      <div class="glass-card panel-card">
+        <div style="width:74px; height:74px; border-radius:22px; background:linear-gradient(145deg,#750c36,#270010); display:grid; place-items:center; font-family:var(--font-display); font-size:2rem; font-weight:700; margin-bottom:18px;">
+          {{ profile.display_name|slice:":1"|upper }}
+        </div>
+        <h3>{{ profile.display_name }}</h3>
+        <p class="text-muted" style="font-size:0.9rem; margin:8px 0 18px;">{{ profile.bio }}</p>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:0.88rem;">
+          <div style="display:flex; justify-content:space-between;"><span class="text-muted">Total XP</span><strong>{{ profile.xp_total }} XP</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span class="text-muted">Current Streak</span><strong>{{ profile.streak_count }} days</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span class="text-muted">Longest Streak</span><strong>{{ profile.longest_streak }} days</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span class="text-muted">Daily Goal</span><strong>{{ profile.daily_xp_goal }} XP / {{ profile.daily_goal_minutes }} min</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span class="text-muted">3D Companion</span><strong>{{ profile.get_avatar_style_display }}</strong></div>
+        </div>
+      </div>
+
+      <div class="side-panel">
+        <div class="stats-grid" style="margin-bottom:0;">
+          <div class="glass-card stat-card"><span class="stat-label">Languages</span><div class="stat-value">{{ stats.languages }}</div></div>
+          <div class="glass-card stat-card"><span class="stat-label">Lessons Done</span><div class="stat-value">{{ stats.lessons }}</div></div>
+          <div class="glass-card stat-card"><span class="stat-label">Bookmarks</span><div class="stat-value">{{ stats.bookmarks }}</div></div>
+          <div class="glass-card stat-card"><span class="stat-label">Badges</span><div class="stat-value">{{ stats.badges }}</div></div>
+        </div>
+
+        <div class="glass-card panel-card">
+          <h3>Active Languages</h3>
+          {% for ul in enrolled %}
+            <div class="mission-item">
+              <div class="mission-top">
+                <strong>{{ ul.language.flag_emoji }} {{ ul.language.name }}</strong>
+                <span class="tag tag-wine">{{ ul.progress_percent|floatformat:0 }}%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" data-progress="{{ ul.progress_percent }}"></div></div>
+            </div>
+          {% empty %}
+            <p class="text-muted">No languages added yet. <a href="{% url 'languages:catalog' %}" style="color:var(--white); text-decoration:underline;">Add your first language</a>.</p>
+          {% endfor %}
+        </div>
+
+        <div class="glass-card panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="margin:0;">Recent Learning History</h3>
+            <a href="{% url 'learning:history' %}" class="btn btn-ghost btn-sm">View All</a>
+          </div>
+          {% for h in recent_history %}
+            <div class="history-row">
+              <span>{{ h.summary }}</span>
+              <span class="tag tag-gold">+{{ h.xp_earned }} XP</span>
+            </div>
+          {% empty %}
+            <p class="text-muted">Complete a lesson to start building your timeline.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

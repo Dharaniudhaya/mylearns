@@ -1,0 +1,18 @@
+{% extends "learning/modules/_module_shell.html" %}
+{% block module_body %}
+{% for item in items %}
+<article class="glass-card lesson-card" data-quiz-group data-answer="{{ item.correct_answer }}" data-complete-url="{% url 'learning:complete_lesson_api' item.id %}">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <span class="tag tag-wine">{{ item.title }}</span>
+    <span class="tag tag-gold">+{{ item.xp_reward }} XP</span>
+  </div>
+  <h2 style="margin:16px 0 10px;">{{ item.prompt }}</h2>
+  <div class="quiz-options">
+    {% for opt in item.options_json %}
+      <button type="button" class="quiz-option" data-value="{{ opt }}">{{ opt }}</button>
+    {% endfor %}
+  </div>
+  <p class="quiz-feedback text-gold" style="margin-top:16px; font-size:0.92rem;"></p>
+</article>
+{% endfor %}
+{% endblock %}

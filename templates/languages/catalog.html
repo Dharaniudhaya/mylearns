@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Explore Languages — MyLearns{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/app.css' %}">{% endblock %}
+{% block content %}
+<div class="page-shell">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">12 Global Worlds</span>
+        <h1>Choose your languages.</h1>
+        <p>Add as many languages as you like, track progress independently, and switch your active study focus anytime.</p>
+      </div>
+      {% if user.is_authenticated %}
+        <span class="tag tag-wine" style="padding:9px 16px; font-size:0.86rem;">{{ enrolled_count }} Enrolled</span>
+      {% endif %}
+    </div>
+
+    <form method="get" class="search-bar">
+      <input type="text" name="q" value="{{ q }}" placeholder="Search Japanese, Korean, Tamil, French, Arabic...">
+      <button type="submit" class="btn btn-primary">Search</button>
+      {% if q %}<a href="{% url 'languages:catalog' %}" class="btn btn-ghost">Reset</a>{% endif %}
+    </form>
+
+    <div class="catalog-grid">
+      {% for entry in items %}
+        {% with lang=entry.language ul=entry.enrollment %}
+        <article class="glass-card tilt-card catalog-card">
+          <div class="catalog-card-top">
+            <span style="font-size:2.3rem; line-height:1;">{{ lang.flag_emoji }}</span>
+            <span style="font-family:var(--font-display); font-size:1.75rem; font-weight:700; color:rgba(255,255,255,0.22);">{{ lang.symbol_char }}</span>
+          </div>
+          <div>
+            <h3>{{ lang.name }}</h3>
+            <div class="text-soft" style="font-size:0.9rem;">{{ lang.native_name }} · {{ lang.script_name }}</div>
+          </div>
+          <p>{{ lang.description }}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="tag">{{ lang.difficulty }}</span>
+            <span class="tag tag-wine">{{ lang.greeting }}</span>
+            <button type="button" class="tag" style="cursor:pointer;" data-speak="{{ lang.greeting }}" data-lang="{{ lang.speech_code }}">Listen 🔊</button>
+          </div>
+
+          {% if ul %}
+            <div style="margin-top:6px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:6px;">
+                <span class="text-muted">{% if ul.is_active %}Active Language{% else %}Enrolled{% endif %}</span>
+                <span>{{ ul.progress_percent|floatformat:0 }}%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" data-progress="{{ ul.progress_percent }}"></div></div>
+            </div>
+            <div class="catalog-actions">
+              <form method="post" action="{% url 'languages:switch' lang.code %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary btn-sm">{% if ul.is_active %}Continue Learning{% else %}Switch to {{ lang.name }}{% endif %}</button>
+              </form>
+              <a href="{% url 'learning:module_hub' lang.code %}" class="btn btn-ghost btn-sm">Modules</a>
+              <form method="post" action="{% url 'languages:remove' lang.code %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+              </form>
+            </div>
+          {% else %}
+            <div class="catalog-actions">
+              {% if user.is_authenticated %}
+                <form method="post" action="{% url 'languages:add' lang.code %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-white btn-sm">Add Language +</button>
+                </form>
+              {% else %}
+                <a href="{% url 'accounts:signup' %}" class="btn btn-white btn-sm">Start {{ lang.name }}</a>
+              {% endif %}
+            </div>
+          {% endif %}
+        </article>
+        {% endwith %}
+      {% empty %}
+        <p class="text-muted">No languages match "{{ q }}".</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

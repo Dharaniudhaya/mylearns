@@ -1,0 +1,381 @@
+/* ==========================================================================
+   MyLearns Landing Page — 3D Hero Stage, Speech Bubbles, Luxury Sections
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  padding-top: var(--nav-height);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Full-bleed subtle wine-red volumetric lighting canvas */
+.hero-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.hero-glow-1 {
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, #6d0731 0%, transparent 70%);
+  top: 6%;
+  right: 8%;
+}
+
+.hero-glow-2 {
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, #3a0018 0%, transparent 72%);
+  bottom: 4%;
+  left: -6%;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 32px;
+  padding: 40px 0 64px;
+}
+
+.hero-copy {
+  max-width: 600px;
+}
+
+.hero-title {
+  font-size: clamp(2.8rem, 5.4vw, 4.7rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  margin-bottom: 22px;
+  color: var(--white);
+}
+
+.hero-tagline {
+  font-family: var(--font-display);
+  font-size: 1.14rem;
+  color: var(--ivory);
+  margin-bottom: 12px;
+  letter-spacing: 0.01em;
+}
+
+.hero-desc {
+  font-size: 1.02rem;
+  color: var(--grey);
+  margin-bottom: 34px;
+  max-width: 520px;
+  line-height: 1.68;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 38px;
+}
+
+.hero-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.hero-metric strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.hero-metric span {
+  font-size: 0.82rem;
+  color: var(--grey);
+}
+
+/* ---------- Interactive 3D Character Stage ---------- */
+.hero-stage {
+  position: relative;
+  height: 580px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#hero-3d-canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  border-radius: var(--radius-xl);
+}
+
+#hero-3d-canvas:active { cursor: grabbing; }
+
+.stage-controls {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(14, 5, 9, 0.78);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-md);
+  z-index: 5;
+}
+
+/* stage-btn styles live globally in base.css */
+
+/* Floating glass speech bubbles */
+.speech-bubble {
+  position: absolute;
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: rgba(24, 7, 14, 0.76);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.speech-bubble strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--white);
+}
+
+.speech-bubble span {
+  font-size: 0.73rem;
+  color: var(--grey);
+}
+
+.bubble-1 { top: 14%; left: 3%; animation: floatSlow 6s ease-in-out infinite; }
+.bubble-2 { top: 22%; right: 6%; animation: floatReverse 6.8s ease-in-out infinite; }
+.bubble-3 { bottom: 23%; left: 3%; animation: floatSlow 7.4s ease-in-out infinite; }
+.bubble-4 { bottom: 18%; right: 8%; animation: floatReverse 5.9s ease-in-out infinite; }
+
+/* ---------- Landing Sections ---------- */
+.section {
+  padding: 96px 0;
+  position: relative;
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: 52px;
+}
+
+.section-header h2 {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  margin-bottom: 14px;
+}
+
+.section-header p {
+  font-size: 1.02rem;
+  color: var(--grey);
+}
+
+.section-header.center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Pillars grid */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.pillar-card {
+  padding: 32px 28px;
+}
+
+.pillar-num {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-soft);
+  margin-bottom: 18px;
+}
+
+.pillar-card h3 {
+  font-size: 1.32rem;
+  margin-bottom: 10px;
+}
+
+.pillar-card p {
+  font-size: 0.94rem;
+  color: var(--grey);
+}
+
+/* Language showcase cards */
+.lang-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.lang-preview-card {
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lang-preview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.lang-flag { font-size: 1.9rem; line-height: 1; }
+.lang-glyph {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.24);
+}
+
+.lang-preview-card h3 { font-size: 1.18rem; }
+.lang-native { font-size: 0.88rem; color: var(--grey-light); }
+.lang-greeting-line {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.86rem;
+  color: var(--grey);
+}
+
+/* Modules preview */
+.modules-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.mod-mini-card {
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mod-mini-index {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: var(--grey-dim);
+}
+
+.mod-mini-card h4 { font-size: 1.02rem; }
+.mod-mini-card p { font-size: 0.82rem; color: var(--grey); }
+
+/* Interactive Gamification / 3D Preview Split */
+.gamify-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.gamify-stage-box {
+  height: 430px;
+  position: relative;
+}
+
+#companion-preview-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.badge-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.badge-mini {
+  padding: 16px 18px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.badge-mini-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(117, 12, 54, 0.5), rgba(39, 0, 16, 0.8));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.badge-mini h4 { font-size: 0.96rem; margin-bottom: 2px; }
+.badge-mini p { font-size: 0.8rem; color: var(--grey); }
+
+/* CTA Banner */
+.cta-panel {
+  padding: 64px 48px;
+  text-align: center;
+  background: radial-gradient(ellipse 80% 90% at 50% 0%, rgba(107, 8, 48, 0.5), rgba(18, 5, 10, 0.92));
+}
+
+.cta-panel h2 {
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  margin-bottom: 14px;
+}
+
+.cta-panel p {
+  max-width: 560px;
+  margin: 0 auto 30px;
+  color: var(--grey-light);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1120px) {
+  .lang-showcase-grid { grid-template-columns: repeat(3, 1fr); }
+  .modules-preview-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 960px) {
+  .hero-grid, .gamify-split { grid-template-columns: 1fr; }
+  .hero-stage { height: 440px; }
+  .pillars-grid { grid-template-columns: 1fr; }
+  .bubble-1, .bubble-2, .bubble-3, .bubble-4 { transform: scale(0.88); }
+}
+
+@media (max-width: 640px) {
+  .lang-showcase-grid { grid-template-columns: repeat(2, 1fr); }
+  .modules-preview-grid { grid-template-columns: repeat(2, 1fr); }
+  .badge-row { grid-template-columns: 1fr; }
+  .bubble-3, .bubble-4 { display: none; }
+  .cta-panel { padding: 44px 24px; }
+}

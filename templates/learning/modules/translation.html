@@ -1,0 +1,37 @@
+{% extends "learning/modules/_module_shell.html" %}
+{% block module_body %}
+{% for item in items %}
+<article class="glass-card lesson-card">
+  <span class="tag tag-wine">Translation Practice</span>
+  <p class="text-muted" style="margin-top:10px;">{{ item.prompt }}</p>
+  <div class="lesson-target">{{ item.target_text }}</div>
+  <input type="text" class="form-control" placeholder="Write the English meaning..." style="margin-top:12px;">
+  <div id="tr-ans-{{ item.id }}" hidden style="margin-top:14px; padding:14px 18px; border-radius:var(--radius-md); background:rgba(75,0,31,0.32);">
+    <strong>{{ item.translation }}</strong>
+  </div>
+  <div class="lesson-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-reveal-target="tr-ans-{{ item.id }}">Check Meaning</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-speak="{{ item.target_text }}" data-lang="{{ lang.speech_code }}">Listen 🔊</button>
+    <button type="button" class="btn {% if item.id in completed_ids %}btn-ghost{% else %}btn-primary{% endif %} btn-sm" data-complete-url="{% url 'learning:complete_lesson_api' item.id %}">
+      {% if item.id in completed_ids %}Completed ✓{% else %}Mark Practiced (+{{ item.xp_reward }} XP){% endif %}
+    </button>
+  </div>
+</article>
+{% endfor %}
+
+<!-- Live Quick Translation Lookup Tool -->
+<article class="glass-card lesson-card">
+  <span class="eyebrow">Quick Translation Tool</span>
+  <h2 style="margin-bottom:8px;">Search across MyLearns phrasebooks</h2>
+  <p class="text-muted" style="margin-bottom:16px;">Look up words or greetings in English or any target language.</p>
+  <form id="translation-tool-form" data-url="{% url 'learning:translate_lookup_api' %}" class="search-bar" style="max-width:none;">
+    <input id="trans-query" type="text" placeholder="Try: thank you, friend, dream, hello...">
+    <select id="trans-lang" class="form-control" style="max-width:170px;">
+      <option value="">All Languages</option>
+      <option value="{{ lang.code }}" selected>{{ lang.name }}</option>
+    </select>
+    <button type="submit" class="btn btn-white">Translate</button>
+  </form>
+  <div id="trans-results"></div>
+</article>
+{% endblock %}

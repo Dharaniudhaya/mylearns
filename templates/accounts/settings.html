@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Settings — MyLearns{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/app.css' %}">{% endblock %}
+{% block content %}
+<div class="page-shell">
+  <div class="container" style="max-width:740px;">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Preferences</span>
+        <h1>Settings & Reminders</h1>
+        <p>Customize your 3D companion outfit, daily XP targets, study reminders, and motion preferences.</p>
+      </div>
+      <a href="{% url 'accounts:profile' %}" class="btn btn-ghost">Back to Profile</a>
+    </div>
+
+    <div class="glass-card" style="padding:36px;">
+      <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="id_first_name">Display Name</label>
+          <input id="id_first_name" type="text" name="first_name" value="{{ user.first_name }}">
+        </div>
+        {% for field in form %}
+          <div class="form-group">
+            {% if field.field.widget.input_type == "checkbox" %}
+              <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                {{ field }} <span>{{ field.label }}</span>
+              </label>
+            {% else %}
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+            {% endif %}
+            {% for err in field.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary btn-lg">Save Changes</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

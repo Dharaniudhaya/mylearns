@@ -1,0 +1,37 @@
+{% extends "learning/modules/_module_shell.html" %}
+{% block module_body %}
+<p class="text-muted" style="font-size:0.9rem;">Click any card to flip between the native word and meaning/example.</p>
+<div class="module-grid">
+  {% for item in items %}
+  <article class="glass-card lesson-card flashcard-wrap">
+    <div class="flashcard-inner">
+      <div class="flashcard-face">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="tag tag-wine">Tap to flip</span>
+          <span class="tag tag-gold">+{{ item.xp_reward }} XP</span>
+        </div>
+        <div class="lesson-target">{{ item.target_text }}</div>
+        <div class="lesson-phonetic">{{ item.phonetic }}</div>
+        <p class="text-muted" style="font-size:0.86rem;">Click card to reveal meaning & usage</p>
+      </div>
+      <div class="flashcard-face flashcard-back">
+        <span class="eyebrow" style="margin-bottom:6px;">Meaning & Example</span>
+        <div class="lesson-translation" style="font-size:1.35rem; font-weight:600;">{{ item.translation }}</div>
+        {% if item.example_sentence %}
+          <p class="text-soft" style="font-size:0.92rem;">{{ item.example_sentence }}</p>
+        {% endif %}
+      </div>
+    </div>
+    <div class="lesson-actions">
+      <button type="button" class="btn btn-ghost btn-sm" data-speak="{{ item.target_text }}" data-lang="{{ lang.speech_code }}">Listen 🔊</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-bookmark-btn data-url="{% url 'learning:toggle_bookmark_api' %}" data-lang="{{ lang.code }}" data-term="{{ item.target_text }}" data-phonetic="{{ item.phonetic }}" data-translation="{{ item.translation }}">
+        {% if item.target_text in bookmarked_terms %}Saved ★{% else %}Bookmark ☆{% endif %}
+      </button>
+      <button type="button" class="btn {% if item.id in completed_ids %}btn-ghost{% else %}btn-primary{% endif %} btn-sm" data-complete-url="{% url 'learning:complete_lesson_api' item.id %}">
+        {% if item.id in completed_ids %}Completed ✓{% else %}Mark Learned{% endif %}
+      </button>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

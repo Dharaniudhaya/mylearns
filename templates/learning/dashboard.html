@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Dashboard — MyLearns{% endblock %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="stylesheet" href="{% static 'css/guide.css' %}">
+{% endblock %}
+{% block content %}
+<div class="page-shell">
+  <div class="container">
+    <!-- Language Switcher Strip -->
+    <div class="lang-strip">
+      {% for ul in enrolled %}
+        <form method="post" action="{% url 'languages:switch' ul.language.code %}" style="margin:0;">
+          {% csrf_token %}
+          <button type="submit" class="lang-chip {% if active_lang and ul.language_id == active_lang.id %}active{% endif %}">
+            <span>{{ ul.language.flag_emoji }}</span>
+            <span>{{ ul.language.name }}</span>
+            <span class="text-muted">{{ ul.progress_percent|floatformat:0 }}%</span>
+          </button>
+        </form>
+      {% endfor %}
+      <a href="{% url 'languages:catalog' %}" class="lang-chip">+ Add Language</a>
+    </div>
+
+    <!-- Welcome Hero + Talking Companion (Leo) -->
+    <div class="dashboard-hero">
+      <div class="glass-card welcome-card">
+        <div>
+          <span class="eyebrow">Personalized Learning Hub</span>
+          <h1>Welcome back, {{ profile.display_name }}.</h1>
+          <p class="text-soft">
+            {% if active_lang %}
+              Currently mastering <strong>{{ active_lang.flag_emoji }} {{ active_lang.name }}</strong> ({{ active_lang.native_name }}) — {{ active_lang.greeting }}!
+            {% else %}
+              Choose your first language to unlock all 10 interactive learning modules.
+            {% endif %}
+          </p>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:7px;">
+            <span class="text-soft">Daily XP Goal · {{ profile.daily_xp_today }} / {{ profile.daily_xp_goal }} XP</span>
+            <span>{{ profile.daily_goal_percent }}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" data-progress="{{ profile.daily_goal_percent }}"></div></div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          {% if active_lang %}
+            <a href="{% url 'learning:tutor_world' %}?lang={{ active_lang.code }}" class="btn btn-white">Enter 3D Tutor World</a>
+            <a href="{% url 'learning:module_detail' active_lang.code 'vocabulary' %}" class="btn btn-primary">Continue Learning</a>
+            <a href="{% url 'learning:module_detail' active_lang.code 'daily-challenges' %}" class="btn btn-ghost">Daily Challenge</a>
+            <a href="{% url 'learning:module_hub' active_lang.code %}" class="btn btn-ghost">All 10 Modules</a>
+          {% else %}
+            <a href="{% url 'learning:tutor_world' %}" class="btn btn-white">Enter 3D Tutor World</a>
+            <a href="{% url 'languages:catalog' %}" class="btn btn-primary">Select a Language</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="glass-card companion-card">
+        <div class="dashboard-guide-wrap">
+          <div
+            class="guide-portrait-stage"
+            id="dashboard-guide-stage"
+            data-default-line="{% if active_lang %}{{ active_lang.greeting }}! Ready to continue {{ active_lang.name }}, {{ profile.display_name }}?{% else %}Welcome back, {{ profile.display_name }}!{% endif %}"
+            data-default-lang="{% if active_lang %}{{ active_lang.speech_code }}{% else %}en-US{% endif %}"
+            title="Click Leo to hear him greet you!"
+          >
+            <div class="guide-breathing">
+              <img src="{% static 'img/guide/idle.jpg' %}" alt="Leo talking guide" class="guide-frame active" data-frame="idle">
+              <img src="{% static 'img/guide/talk_open.jpg' %}" alt="Leo speaking" class="guide-frame" data-frame="open">
+              <img src="{% static 'img/guide/talk_oh.jpg' %}" alt="Leo pronouncing" class="guide-frame" data-frame="oh">
+              <img src="{% static 'img/guide/blink.jpg' %}" alt="Leo blinking" class="guide-frame" data-frame="blink">
+            </div>
+            <div class="guide-live-bar">
+              <div class="guide-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <span class="guide-status-text" data-guide-status style="font-size:0.72rem;">Leo · Ready</span>
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          id="dashboard-guide-greet"
+          data-line="{% if active_lang %}Welcome back {{ profile.display_name }}! Let's practice {{ active_lang.name }} today. {{ active_lang.greeting }}!{% else %}Welcome back {{ profile.display_name }}! Ready to pick your next language?{% endif %}"
+          data-lang="en-US"
+        >Hear Leo Greet You 🔊</button>
+      </div>
+    </div>
+
+    <!-- Animated Key Metrics -->
+    <div class="stats-grid">
+      <div class="glass-card stat-card">
+        <span class="stat-label">Daily Streak</span>
+        <div class="stat-value">{{ profile.streak_count }}d</div>
+        <div class="progress-track"><div class="progress-fill" data-progress="{% if profile.streak_count >= 7 %}100{% else %}{{ profile.streak_count }}4{% endif %}"></div></div>
+        <div class="stat-sub">Best: {{ profile.longest_streak }} days</div>
+      </div>
+      <div class="glass-card stat-card">
+        <span class="stat-label">Total XP · Level {{ profile.level }}</span>
+        <div class="stat-value">{{ profile.xp_total }}</div>
+        <div class="progress-track"><div class="progress-fill" data-progress="{{ profile.level_progress_percent }}"></div></div>
+        <div class="stat-sub">{{ profile.level_title }} ({{ profile.level_progress_percent }}% to Lv.{{ profile.level|add:1 }})</div>
+      </div>
+      <div class="glass-card stat-card">
+        <span class="stat-label">Words Learned</span>
+        <div class="stat-value">{{ total_words }}</div>
+        <div class="progress-track"><div class="progress-fill" data-progress="{% if total_words >= 20 %}100{% else %}{{ total_words }}5{% endif %}"></div></div>
+        <div class="stat-sub"><a href="{% url 'learning:bookmarks' %}" style="text-decoration:underline;">View bookmarks</a></div>
+      </div>
+      <div class="glass-card stat-card">
+        <span class="stat-label">Course Completion</span>
+        <div class="stat-value">{% if active_enrollment %}{{ active_enrollment.progress_percent|floatformat:0 }}%{% else %}0%{% endif %}</div>
+        <div class="progress-track"><div class="progress-fill" data-progress="{% if active_enrollment %}{{ active_enrollment.progress_percent }}{% else %}0{% endif %}"></div></div>
+        <div class="stat-sub">{% if active_lang %}{{ active_lang.name }} · {{ active_enrollment.lessons_completed|default:0 }} lesson{{ active_enrollment.lessons_completed|default:0|pluralize }}{% endif %}</div>
+      </div>
+    </div>
+
+    <!-- Main Modules + Side Missions & History -->
+    <div class="dashboard-split">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h2>Learning Modules</h2>
+          {% if active_lang %}
+            <a href="{% url 'learning:module_hub' active_lang.code %}" class="btn btn-ghost btn-sm">Open Hub</a>
+          {% endif %}
+        </div>
+        <div class="module-grid">
+          {% for card in module_cards %}
+          <a href="{% url 'learning:module_detail' active_lang.code card.module.slug %}" class="glass-card tilt-card module-card">
+            <div class="module-card-head">
+              <span class="tag tag-wine">{{ card.module.accent_tag }}</span>
+              <span class="tag tag-gold">+{{ card.module.xp_reward }} XP</span>
+            </div>
+            <h3>{{ card.module.title }}</h3>
+            <p>{{ card.module.subtitle }}</p>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--grey); margin-bottom:6px;">
+                <span>{{ card.done }} / {{ card.total }} completed</span>
+                <span>{{ card.percent }}%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" data-progress="{{ card.percent }}"></div></div>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="glass-card panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0;">Daily Missions</h3>
+            <a href="{% url 'gamification:achievements' %}" class="btn btn-ghost btn-sm">All</a>
+          </div>
+          {% for rec in missions %}
+            <div class="mission-item">
+              <div class="mission-top">
+                <strong>{{ rec.mission.title }}</strong>
+                <span class="tag tag-gold">+{{ rec.mission.xp_reward }} XP</span>
+              </div>
+              <div class="progress-track" style="margin-bottom:6px;"><div class="progress-fill" data-progress="{{ rec.percent }}"></div></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--grey);">
+                <span>{{ rec.progress }}/{{ rec.mission.target_count }}</span>
+                {% if rec.completed and not rec.claimed %}
+                  <button type="button" class="btn btn-primary btn-sm" style="padding:4px 10px; font-size:0.74rem;" data-claim-url="{% url 'gamification:claim_mission_api' rec.id %}">Claim</button>
+                {% elif rec.claimed %}
+                  <span>Claimed ✓</span>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="glass-card panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0;">Recent Activity</h3>
+            <a href="{% url 'learning:history' %}" class="btn btn-ghost btn-sm">History</a>
+          </div>
+          {% for h in recent_history %}
+            <div class="history-row">
+              <span style="font-size:0.84rem;">{{ h.summary }}</span>
+              <span class="tag">+{{ h.xp_earned }} XP</span>
+            </div>
+          {% empty %}
+            <p class="text-muted" style="font-size:0.86rem;">Start your first module to earn XP and ignite your streak!</p>
+          {% endfor %}
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="{% static 'js/three/character3d.js' %}"></script>
+  <script src="{% static 'js/three/hero_scene.js' %}"></script>
+  <script src="{% static 'js/modules.js' %}"></script>
+  <script src="{% static 'js/guide.js' %}"></script>
+{% endblock %}
