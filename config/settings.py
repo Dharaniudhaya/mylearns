@@ -114,11 +114,12 @@ ASGI_APPLICATION = "config.asgi.application"
 # Database configuration: DATABASE_URL > DB_ENGINE=postgresql > local SQLite
 DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 if DATABASE_URL:
+    db_ssl_require = os.environ.get("DJANGO_DB_SSL_REQUIRE", "False").lower() in ("true", "1", "yes")
     DATABASES = {
         "default": dj_database_url.parse(
             DATABASE_URL,
             conn_max_age=600,
-            ssl_require=not DEBUG,
+            ssl_require=db_ssl_require,
         )
     }
 elif os.environ.get("DB_ENGINE") == "postgresql":
@@ -183,6 +184,7 @@ LOGOUT_REDIRECT_URL = "core:landing"
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = os.environ.get("DJANGO_SECURE_SSL_REDIRECT", "True").lower() in ("true", "1", "yes")
+    SECURE_REDIRECT_EXEMPT = [r"^healthz/?$"]
     SESSION_COOKIE_SECURE = SECURE_SSL_REDIRECT
     CSRF_COOKIE_SECURE = SECURE_SSL_REDIRECT
     SECURE_CONTENT_TYPE_NOSNIFF = True
